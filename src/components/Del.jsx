@@ -1,14 +1,16 @@
 import React from 'react';
+import { Button } from "@/components/ui/button";
 
 const Del = ({ index, handleDelete }) => {
     return (
-        <button
-            // 平时是 bg-gray-300，鼠标放上去变成 bg-red-500
-            className='bg-gray-300 text-gray-700 text-xs px-3 py-1.5 rounded-md btn-animate hover:bg-red-500 hover:text-white transition-colors duration-200'
+        <Button
+            // 红色警告类型的删除按钮，sm小按钮具有参数的按钮方法使用箭头函数包裹防止“添加即被删”
+            variant="destructive"
+            size="sm"
             onClick={() => handleDelete(index)}
         >
             删除
-        </button>
+        </Button>
     );
 };
 

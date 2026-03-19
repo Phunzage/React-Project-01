@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Input as ShadcnInput } from "@/components/ui/input";
 
 const Input = ({ handleAdd }) => {
+    // 构建输入框内的待办项储存器
     const [inputItem, setInputItem] = useState('');
 
+    // 添加方法
+    // 输入项不为空时，将输入的内容传入APP.jsx中的创建待办事件项方法
+    // 然后清空输入框
     const handleButtonClick = () => {
         if(inputItem.trim().length !== 0) {
             handleAdd(inputItem);
@@ -11,22 +17,16 @@ const Input = ({ handleAdd }) => {
     }
 
     return (
-        // 去掉复杂的阴影，统一使用 rounded-md
-        <div className='flex w-full rounded-md overflow-hidden border border-gray-300 shadow-sm'>
-            <input
+        // flex布局，全宽度，y居中，两组件之间8px间距，居中上边距16px
+        <div className='flex w-full max-w-sm items-center space-x-2 mx-auto mt-4'>
+            <ShadcnInput
                 type='text'
                 placeholder='输入待办事项...'
                 value={inputItem}
                 onChange={(event) => setInputItem(event.target.value)}
-                className='flex-grow px-3 py-2 bg-white/80 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white transition-colors duration-200'
             />
-            <button
-                onClick={handleButtonClick}
-                // 按钮改成深灰色，hover时变成纯黑
-                className='bg-gray-800 text-white text-sm px-5 py-2 btn-animate hover:bg-black transition-colors'
-            >
-                添加
-            </button>
+            {/* 点击添加按钮时，执行函数 */}
+            <Button onClick={handleButtonClick}>添加</Button>
         </div>
     );
 };

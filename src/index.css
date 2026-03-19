@@ -8,7 +8,7 @@
 @layer base {
     body {
         /* 背景：黑 -> 灰 -> 浅灰 的渐变 */
-        @apply from-gray-900 via-gray-600 to-gray-300 min-h-screen font-sans antialiased bg-fixed bg-background text-foreground;
+        @apply bg-gradient-to-br from-gray-900 via-gray-600 to-gray-300 min-h-screen font-sans antialiased bg-fixed;
     }
   * {
     @apply border-border outline-ring/50;
@@ -31,7 +31,7 @@
 }
 
 ::-webkit-scrollbar {
-    width: 6px; /* 滚动条也变细一点 */
+    width: 6px; /* 滚动条变细一点 */
 }
 ::-webkit-scrollbar-track {
     background: transparent;
@@ -43,6 +43,7 @@
     @apply bg-gray-600;
 }
 
+/*下为shadcn/ui添加的样式*/
 :root {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
